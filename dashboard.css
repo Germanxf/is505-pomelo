@@ -68,6 +68,11 @@ article+article,.row+.row { border-top:1px solid #e9efeb }
 .track div { background:var(--accent); height:100%; border-radius:inherit }
 .caption { font-size:12px }
 .caption b { font-weight:600 }
+.budget { margin-top:4px; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--muted) }
+.budget-state { font-weight:700; padding:1px 8px; border-radius:999px; background:#e8f3ee; color:#1c6b57; white-space:nowrap }
+.budget-state.warning { background:#fff2d4; color:#7a5300 }
+.budget-state.exceeded { background:#ffe4df; color:#9c2f21 }
+.budget-state.complete { background:#e6eef9; color:#274f7a }
 #sesiones { margin-top:20px }
 .filters { margin:20px 0 14px; flex-wrap:wrap }
 .filters input,.filters select { font-size:14px; max-width:100% }
