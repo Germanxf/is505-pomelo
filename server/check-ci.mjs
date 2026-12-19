@@ -2,7 +2,7 @@
 import {setTimeout as wait} from 'node:timers/promises'
 
 const {VERCEL_GIT_COMMIT_SHA: sha, VERCEL_ENV: env} = process.env
-const repo = 'Germanxf/is505-pomelo-examen'
+const repo = 'Germanxf/is505-pomelo'
 
 if (env === 'production') {
   if (!/^[a-f0-9]{40}$/.test(sha || '')) {
