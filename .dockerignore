@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+.vercel
+.env*
+*.log
+*.local
+.data
+*.sqlite*
+supabase/.temp
+supabase/.branches
+Dockerfile
+compose.yaml
+README.md

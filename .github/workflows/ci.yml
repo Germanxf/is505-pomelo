@@ -1,0 +1,41 @@
+name: CI - Pruebas y compilación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Ejecutar pruebas automáticas
+        run: npm test
+
+      - name: Compilar aplicación
+        run: npm run build
+
+      - name: Verificar artefactos de compilación
+        run: test -s dist/index.html && test -s dist/dashboard.js
+
+      - name: Construir imagen Docker
+        run: docker build -t is505-pomelo-examen:ci .
